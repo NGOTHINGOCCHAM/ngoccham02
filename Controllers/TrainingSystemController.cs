@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using DemoMVC.Data;
@@ -7,6 +8,7 @@ using DemoMVC.Models;
 namespace DemoMVC.Controllers;
 
 // CRUD hệ đào tạo bằng Modal + Ajax (buổi 11). Hệ đang có sinh viên thì không xoá được
+[DisplayName("Hệ đào tạo")]
 public class TrainingSystemController : AjaxCrudController
 {
     private readonly ApplicationDbContext _context;

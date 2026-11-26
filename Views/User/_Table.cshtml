@@ -1,0 +1,33 @@
+@model DemoMVC.Helpers.PagedList<DemoMVC.ViewModels.UserRowViewModel>
+@if (!Model.Any())
+{
+    <div class="alert alert-secondary">Không có người dùng nào.</div>
+}
+else
+{
+    <table class="table table-hover align-middle">
+        <thead class="table-light">
+            <tr><th>Email</th><th>Họ và tên</th><th>Đã xác thực email</th><th>Role</th><th></th></tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Email</td>
+                    <td>@item.FullName</td>
+                    <td>@(item.EmailConfirmed ? "Đã xác thực" : "Chưa")</td>
+                    <td>
+                        @foreach (var role in item.Roles)
+                        {
+                            <span class="badge text-bg-secondary">@role</span>
+                        }
+                    </td>
+                    <td class="text-end">
+                        <button class="btn btn-sm btn-outline-success" data-modal="@Url.Action("Form", new { id = item.Id })">Gán role</button>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+<partial name="_Pager" model="Model" />

@@ -14,6 +14,11 @@
     @await RenderSectionAsync("Styles", required: false)
 </head>
 <body>
+    @inject DemoMVC.Authorization.PermissionService Permissions
+    @{
+        // Buổi 14: chỉ hiện link tới những trang người dùng có quyền xem
+        async Task<bool> Can(string c) => await Permissions.HasPermissionAsync(User, c, "Index");
+    }
     @{
         var controller = ViewContext.RouteData.Values["controller"] as string;
         var action = ViewContext.RouteData.Values["action"] as string;
@@ -73,7 +78,7 @@
                                data-bs-toggle="dropdown" aria-expanded="false">Buổi 9</a>
                             <ul class="dropdown-menu">
                                 <li><h6 class="dropdown-header">CRUD, Validation và CSDL trên hosting</h6></li>
-                                <li><a class="dropdown-item" asp-area="" asp-controller="Product" asp-action="Index">Sản phẩm</a></li>
+                                @if (await Can("Product")) { <li><a class="dropdown-item" asp-area="" asp-controller="Product" asp-action="Index">Sản phẩm</a></li> }
                                 <li><a class="dropdown-item" asp-area="" asp-controller="Home" asp-action="DatabaseHosting">CSDL trên hosting</a></li>
                             </ul>
                         </li>
@@ -82,10 +87,10 @@
                                data-bs-toggle="dropdown" aria-expanded="false">Buổi 10</a>
                             <ul class="dropdown-menu">
                                 <li><h6 class="dropdown-header">CRUD với khoá ngoại, sinh mã tự động</h6></li>
-                                <li><a class="dropdown-item" asp-area="" asp-controller="Student" asp-action="Index">Sinh viên</a></li>
-                                <li><a class="dropdown-item" asp-area="" asp-controller="Faculty" asp-action="Index">Khoa</a></li>
-                                <li><a class="dropdown-item" asp-area="" asp-controller="Major" asp-action="Index">Ngành</a></li>
-                                <li><a class="dropdown-item" asp-area="" asp-controller="TrainingSystem" asp-action="Index">Hệ đào tạo</a></li>
+                                @if (await Can("Student")) { <li><a class="dropdown-item" asp-area="" asp-controller="Student" asp-action="Index">Sinh viên</a></li> }
+                                @if (await Can("Faculty")) { <li><a class="dropdown-item" asp-area="" asp-controller="Faculty" asp-action="Index">Khoa</a></li> }
+                                @if (await Can("Major")) { <li><a class="dropdown-item" asp-area="" asp-controller="Major" asp-action="Index">Ngành</a></li> }
+                                @if (await Can("TrainingSystem")) { <li><a class="dropdown-item" asp-area="" asp-controller="TrainingSystem" asp-action="Index">Hệ đào tạo</a></li> }
                             </ul>
                         </li>
                         <li class="nav-item dropdown">
@@ -93,11 +98,11 @@
                                data-bs-toggle="dropdown" aria-expanded="false">Buổi 11</a>
                             <ul class="dropdown-menu">
                                 <li><h6 class="dropdown-header">CRUD bằng Modal + Ajax</h6></li>
-                                <li><a class="dropdown-item" asp-area="" asp-controller="Product" asp-action="Index">Sản phẩm</a></li>
-                                <li><a class="dropdown-item" asp-area="" asp-controller="Student" asp-action="Index">Sinh viên</a></li>
-                                <li><a class="dropdown-item" asp-area="" asp-controller="Faculty" asp-action="Index">Khoa</a></li>
-                                <li><a class="dropdown-item" asp-area="" asp-controller="Major" asp-action="Index">Ngành</a></li>
-                                <li><a class="dropdown-item" asp-area="" asp-controller="TrainingSystem" asp-action="Index">Hệ đào tạo</a></li>
+                                @if (await Can("Product")) { <li><a class="dropdown-item" asp-area="" asp-controller="Product" asp-action="Index">Sản phẩm</a></li> }
+                                @if (await Can("Student")) { <li><a class="dropdown-item" asp-area="" asp-controller="Student" asp-action="Index">Sinh viên</a></li> }
+                                @if (await Can("Faculty")) { <li><a class="dropdown-item" asp-area="" asp-controller="Faculty" asp-action="Index">Khoa</a></li> }
+                                @if (await Can("Major")) { <li><a class="dropdown-item" asp-area="" asp-controller="Major" asp-action="Index">Ngành</a></li> }
+                                @if (await Can("TrainingSystem")) { <li><a class="dropdown-item" asp-area="" asp-controller="TrainingSystem" asp-action="Index">Hệ đào tạo</a></li> }
                             </ul>
                         </li>
                         <li class="nav-item dropdown">
@@ -105,7 +110,7 @@
                                data-bs-toggle="dropdown" aria-expanded="false">Buổi 12-13</a>
                             <ul class="dropdown-menu">
                                 <li><h6 class="dropdown-header">Buổi 12: Phân trang và tìm kiếm</h6></li>
-                                <li><a class="dropdown-item" asp-area="" asp-controller="Student" asp-action="Index">Sinh viên</a></li>
+                                @if (await Can("Student")) { <li><a class="dropdown-item" asp-area="" asp-controller="Student" asp-action="Index">Sinh viên</a></li> }
                                 <li><hr class="dropdown-divider" /></li>
                                 <li><h6 class="dropdown-header">Buổi 13: Xác thực người dùng (Identity)</h6></li>
                                 <li><a class="dropdown-item" asp-area="Identity" asp-page="/Account/Register">Đăng ký (gửi email xác thực)</a></li>
@@ -114,6 +119,18 @@
                                 <li><a class="dropdown-item" asp-area="Identity" asp-page="/Account/Manage/Index">Tài khoản của tôi</a></li>
                             </ul>
                         </li>
+                        @if (await Can("User") || await Can("Role"))
+                        {
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle @Active("User")@Active("Role")" href="#" role="button"
+                                   data-bs-toggle="dropdown" aria-expanded="false">Buổi 14</a>
+                                <ul class="dropdown-menu">
+                                    <li><h6 class="dropdown-header">Phân quyền người dùng</h6></li>
+                                    @if (await Can("User")) { <li><a class="dropdown-item" asp-area="" asp-controller="User" asp-action="Index">Người dùng và gán role</a></li> }
+                                    @if (await Can("Role")) { <li><a class="dropdown-item" asp-area="" asp-controller="Role" asp-action="Index">Role và phân quyền</a></li> }
+                                </ul>
+                            </li>
+                        }
                     </ul>
                     <partial name="_LoginPartial" />
                 </div>

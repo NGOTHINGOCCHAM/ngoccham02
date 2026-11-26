@@ -1,8 +1,7 @@
-using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.UI.Services;
-using Microsoft.AspNetCore.Mvc.Authorization;
 using Microsoft.EntityFrameworkCore;
+using DemoMVC.Authorization;
 using DemoMVC.Data;
 using DemoMVC.Models;
 using DemoMVC.Services;
@@ -12,8 +11,9 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 builder.Services.AddControllersWithViews(options =>
 {
-    // Buổi 13: mọi trang đều phải đăng nhập, trừ controller / action có [AllowAnonymous]
-    options.Filters.Add(new AuthorizeFilter(new AuthorizationPolicyBuilder().RequireAuthenticatedUser().Build()));
+    // Buổi 14: phân quyền động. Trước mỗi action, filter kiểm tra role của người dùng có quyền "Controller.Action" không
+    // (chưa đăng nhập thì chuyển tới trang đăng nhập; controller / action có [AllowAnonymous] thì bỏ qua)
+    options.Filters.Add<PermissionFilter>();
 
     // Thông báo bằng tiếng Việt khi nhập sai kiểu dữ liệu, ví dụ nhập chữ vào ô Giá
     options.ModelBindingMessageProvider.SetValueMustBeANumberAccessor(field => $"{field} phải là một số");
@@ -36,6 +36,14 @@ builder.Services.AddDefaultIdentity<ApplicationUser>(options =>
     .AddRoles<IdentityRole>()
     .AddEntityFrameworkStores<ApplicationDbContext>();
 builder.Services.AddRazorPages();
+builder.Services.ConfigureApplicationCookie(options =>
+{
+    options.LoginPath = "/Identity/Account/Login";
+    options.AccessDeniedPath = "/Identity/Account/AccessDenied";
+});
+
+// Buổi 14: dịch vụ đọc quyền của role (bảng AspNetRoleClaims)
+builder.Services.AddScoped<PermissionService>();
 
 // Buổi 13: gửi email (xác thực tài khoản, quên mật khẩu) qua SMTP cấu hình ở mục "EmailSettings"
 builder.Services.Configure<EmailSettings>(builder.Configuration.GetSection("EmailSettings"));

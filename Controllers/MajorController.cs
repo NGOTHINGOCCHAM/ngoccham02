@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
@@ -8,6 +9,7 @@ using DemoMVC.Models;
 namespace DemoMVC.Controllers;
 
 // CRUD ngành bằng Modal + Ajax (buổi 11). Mỗi ngành thuộc một khoa (khoá ngoại FacultyCode)
+[DisplayName("Ngành")]
 public class MajorController : AjaxCrudController
 {
     private readonly ApplicationDbContext _context;

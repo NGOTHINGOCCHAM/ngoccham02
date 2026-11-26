@@ -1,0 +1,24 @@
+@model DemoMVC.ViewModels.AssignRolesViewModel
+@* Buổi 14: gán role cho người dùng *@
+<form action="@Url.Action("Save")" method="post" class="ajax-form">
+    <div class="modal-header">
+        <h2 class="modal-title h5">Gán role cho người dùng</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+    </div>
+    <div class="modal-body">
+        <input type="hidden" asp-for="Id" />
+        <p><strong>@Model.Email</strong> @(string.IsNullOrEmpty(Model.FullName) ? "" : $"({Model.FullName})")</p>
+        @foreach (var role in Model.AllRoles)
+        {
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" name="SelectedRoles" value="@role" id="role-@role" checked="@Model.SelectedRoles.Contains(role)" />
+                <label class="form-check-label" for="role-@role">@role</label>
+            </div>
+        }
+        @Html.AntiForgeryToken()
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Huỷ</button>
+        <button type="submit" class="btn btn-primary">Lưu</button>
+    </div>
+</form>

@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
@@ -9,6 +10,7 @@ namespace DemoMVC.Controllers;
 
 // CRUD sinh viên: bảng Students có khoá ngoại tới Faculties, Majors, TrainingSystems
 // và mã sinh viên được sinh tự động khi thêm mới. Từ buổi 11: thao tác trong Modal bằng Ajax
+[DisplayName("Sinh viên")]
 public class StudentController : AjaxCrudController
 {
     private readonly ApplicationDbContext _context;

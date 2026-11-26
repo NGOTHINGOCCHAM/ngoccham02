@@ -1,0 +1,12 @@
+@model DemoMVC.ViewModels.RoleViewModel
+@{
+    Layout = "_ModalForm";
+    ViewData["Entity"] = "role";
+    ViewData["IsEdit"] = !string.IsNullOrEmpty(Model.Id);
+}
+<input type="hidden" asp-for="Id" />
+<div class="mb-3">
+    <label asp-for="Name" class="form-label"></label>
+    <input asp-for="Name" class="form-control" />
+    <span asp-validation-for="Name" class="text-danger"></span>
+</div>
