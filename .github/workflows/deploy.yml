@@ -38,6 +38,7 @@ jobs:
       # Trên hosting app chạy ở môi trường Production nên file này ghi đè các giá trị trong appsettings.json
       #  - DB_CONNECTION_STRING: chuỗi kết nối CSDL
       #  - ADMIN_PASSWORD (buổi 13): mật khẩu tài khoản admin mặc định, không khai báo thì không tạo tài khoản
+      #  - GIANGVIEN_PASSWORD, SINHVIEN_PASSWORD: mật khẩu 2 tài khoản mặc định còn lại (không bắt buộc)
       #  - SMTP_HOST, SMTP_USERNAME, SMTP_PASSWORD (buổi 13): gửi email xác thực tài khoản / quên mật khẩu
       - name: Tạo appsettings.Production.json
         if: env.HAS_DB_CONNECTION == 'true'
@@ -45,13 +46,20 @@ jobs:
         env:
           DB_CONNECTION_STRING: ${{ secrets.DB_CONNECTION_STRING }}
           ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}
+          GIANGVIEN_PASSWORD: ${{ secrets.GIANGVIEN_PASSWORD }}
+          SINHVIEN_PASSWORD: ${{ secrets.SINHVIEN_PASSWORD }}
           SMTP_HOST: ${{ secrets.SMTP_HOST }}
           SMTP_USERNAME: ${{ secrets.SMTP_USERNAME }}
           SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
         run: |
           $settings = @{ ConnectionStrings = @{ DefaultConnection = $env:DB_CONNECTION_STRING } }
           if ($env:ADMIN_PASSWORD) {
-            $settings.DefaultAccounts = @(@{ Password = $env:ADMIN_PASSWORD })
+            # Thứ tự khớp DefaultAccounts trong appsettings.json: admin, giangvien, sinhvien
+            $settings.DefaultAccounts = @(
+              @{ Password = $env:ADMIN_PASSWORD },
+              @{ Password = $env:GIANGVIEN_PASSWORD },
+              @{ Password = $env:SINHVIEN_PASSWORD }
+            )
           }
           if ($env:SMTP_HOST) {
             $settings.EmailSettings = @{
