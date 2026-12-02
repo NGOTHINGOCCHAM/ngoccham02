@@ -27,49 +27,14 @@
     <header>
         <nav class="navbar navbar-expand-lg bg-primary shadow-sm mb-4" data-bs-theme="dark">
             <div class="container">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">DemoMVC</a>
+                @* Bấm DemoMVC: mở menu trái chứa Trang chủ và Buổi 1–15 *@
+                <a class="navbar-brand" href="#menuBaiHoc" role="button" data-bs-toggle="offcanvas" aria-controls="menuBaiHoc">&#9776; DemoMVC</a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
                         aria-controls="mainNav" aria-expanded="false" aria-label="Mở menu">
                     <span class="navbar-toggler-icon"></span>
                 </button>
                 <div class="collapse navbar-collapse" id="mainNav">
                     <ul class="navbar-nav me-auto">
-                        <li class="nav-item">
-                            <a class="nav-link @Active("Home", "Index")" asp-area="" asp-controller="Home" asp-action="Index">Trang chủ</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link @Active("Home", "Environment")" asp-area="" asp-controller="Home" asp-action="Environment" title="Tìm hiểu về môi trường lập trình">Buổi 1</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link @Active("Home", "CiCd")" asp-area="" asp-controller="Home" asp-action="CiCd" title="Tìm hiểu về CI/CD">Buổi 2</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link @Active("Home", "Architecture")" asp-area="" asp-controller="Home" asp-action="Architecture" title="Tìm hiểu về kiến trúc .NET MVC">Buổi 3</a>
-                        </li>
-                        <li class="nav-item dropdown">
-                            <a class="nav-link dropdown-toggle @Active("Routing")@Active("Catalog")" href="#" role="button"
-                               data-bs-toggle="dropdown" aria-expanded="false">Buổi 4</a>
-                            <ul class="dropdown-menu">
-                                <li><h6 class="dropdown-header">Định tuyến trong .NET MVC</h6></li>
-                                <li><a class="dropdown-item" asp-area="" asp-controller="Routing" asp-action="Index">Cấu trúc URL và lỗi</a></li>
-                                <li><a class="dropdown-item" asp-area="" asp-controller="Catalog" asp-action="Index">Định tuyến với [Route]</a></li>
-                            </ul>
-                        </li>
-                        <li class="nav-item dropdown">
-                            <a class="nav-link dropdown-toggle @Active("Data")@Active("Learner")" href="#" role="button"
-                               data-bs-toggle="dropdown" aria-expanded="false">Buổi 5</a>
-                            <ul class="dropdown-menu">
-                                <li><h6 class="dropdown-header">Gửi nhận dữ liệu giữa M-V-C</h6></li>
-                                <li><a class="dropdown-item" asp-area="" asp-controller="Data" asp-action="Index">Controller ↔ View</a></li>
-                                <li><a class="dropdown-item" asp-area="" asp-controller="Learner" asp-action="Index">Thông qua Model</a></li>
-                            </ul>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link @Active("State")" asp-area="" asp-controller="State" asp-action="Index" title="Tìm hiểu về quản lý trạng thái">Buổi 6</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link @Active("Home", "LayoutDemo")" asp-area="" asp-controller="Home" asp-action="LayoutDemo" title="Tìm hiểu về Layout">Buổi 7</a>
-                        </li>
                         <li class="nav-item">
                             <a class="nav-link @Active("Home", "Database")" asp-area="" asp-controller="Home" asp-action="Database" title="Kết nối cơ sở dữ liệu">Buổi 8</a>
                         </li>
@@ -143,6 +108,67 @@
             </div>
         </nav>
     </header>
+
+    <div class="offcanvas offcanvas-start" tabindex="-1" id="menuBaiHoc" aria-labelledby="menuBaiHocLabel">
+        <div class="offcanvas-header border-bottom">
+            <h5 class="offcanvas-title fw-bold" id="menuBaiHocLabel">DemoMVC - Bài học</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Đóng"></button>
+        </div>
+        <div class="offcanvas-body p-0">
+            <div class="list-group list-group-flush">
+                <a class="list-group-item list-group-item-action @Active("Home", "Index")" asp-area="" asp-controller="Home" asp-action="Index">Trang chủ</a>
+                <a class="list-group-item list-group-item-action @Active("Home", "Environment")" asp-area="" asp-controller="Home" asp-action="Environment">Buổi 1: Môi trường lập trình</a>
+                <a class="list-group-item list-group-item-action @Active("Home", "CiCd")" asp-area="" asp-controller="Home" asp-action="CiCd">Buổi 2: CI/CD</a>
+                <a class="list-group-item list-group-item-action @Active("Home", "Architecture")" asp-area="" asp-controller="Home" asp-action="Architecture">Buổi 3: Kiến trúc .NET MVC</a>
+                <div class="list-group-item small fw-semibold text-muted">Buổi 4: Định tuyến</div>
+                <a class="list-group-item list-group-item-action ps-4 @Active("Routing")" asp-area="" asp-controller="Routing" asp-action="Index">Cấu trúc URL và lỗi</a>
+                <a class="list-group-item list-group-item-action ps-4 @Active("Catalog")" asp-area="" asp-controller="Catalog" asp-action="Index">Định tuyến với [Route]</a>
+                <div class="list-group-item small fw-semibold text-muted">Buổi 5: Gửi nhận dữ liệu M-V-C</div>
+                <a class="list-group-item list-group-item-action ps-4 @Active("Data")" asp-area="" asp-controller="Data" asp-action="Index">Controller ↔ View</a>
+                <a class="list-group-item list-group-item-action ps-4 @Active("Learner")" asp-area="" asp-controller="Learner" asp-action="Index">Thông qua Model</a>
+                <a class="list-group-item list-group-item-action @Active("State")" asp-area="" asp-controller="State" asp-action="Index">Buổi 6: Quản lý trạng thái</a>
+                <a class="list-group-item list-group-item-action @Active("Home", "LayoutDemo")" asp-area="" asp-controller="Home" asp-action="LayoutDemo">Buổi 7: Layout</a>
+                <a class="list-group-item list-group-item-action @Active("Home", "Database")" asp-area="" asp-controller="Home" asp-action="Database">Buổi 8: Kết nối CSDL</a>
+                <div class="list-group-item small fw-semibold text-muted">Buổi 9: CRUD, Validation, CSDL trên hosting</div>
+                @if (await Can("Product")) { <a class="list-group-item list-group-item-action ps-4 @Active("Product")" asp-area="" asp-controller="Product" asp-action="Index">Sản phẩm</a> }
+                <a class="list-group-item list-group-item-action ps-4 @Active("Home", "DatabaseHosting")" asp-area="" asp-controller="Home" asp-action="DatabaseHosting">CSDL trên hosting</a>
+                @if (await Can("Student") || await Can("Faculty") || await Can("Major") || await Can("TrainingSystem"))
+                {
+                    <div class="list-group-item small fw-semibold text-muted">Buổi 10: CRUD với khoá ngoại</div>
+                    @if (await Can("Student")) { <a class="list-group-item list-group-item-action ps-4 @Active("Student")" asp-area="" asp-controller="Student" asp-action="Index">Sinh viên</a> }
+                    @if (await Can("Faculty")) { <a class="list-group-item list-group-item-action ps-4 @Active("Faculty")" asp-area="" asp-controller="Faculty" asp-action="Index">Khoa</a> }
+                    @if (await Can("Major")) { <a class="list-group-item list-group-item-action ps-4 @Active("Major")" asp-area="" asp-controller="Major" asp-action="Index">Ngành</a> }
+                    @if (await Can("TrainingSystem")) { <a class="list-group-item list-group-item-action ps-4 @Active("TrainingSystem")" asp-area="" asp-controller="TrainingSystem" asp-action="Index">Hệ đào tạo</a> }
+                }
+                @if (await Can("Product") || await Can("Student") || await Can("Faculty") || await Can("Major") || await Can("TrainingSystem"))
+                {
+                    <div class="list-group-item small fw-semibold text-muted">Buổi 11: CRUD bằng Modal + Ajax</div>
+                    @if (await Can("Product")) { <a class="list-group-item list-group-item-action ps-4" asp-area="" asp-controller="Product" asp-action="Index">Sản phẩm</a> }
+                    @if (await Can("Student")) { <a class="list-group-item list-group-item-action ps-4" asp-area="" asp-controller="Student" asp-action="Index">Sinh viên</a> }
+                    @if (await Can("Faculty")) { <a class="list-group-item list-group-item-action ps-4" asp-area="" asp-controller="Faculty" asp-action="Index">Khoa</a> }
+                    @if (await Can("Major")) { <a class="list-group-item list-group-item-action ps-4" asp-area="" asp-controller="Major" asp-action="Index">Ngành</a> }
+                    @if (await Can("TrainingSystem")) { <a class="list-group-item list-group-item-action ps-4" asp-area="" asp-controller="TrainingSystem" asp-action="Index">Hệ đào tạo</a> }
+                }
+                @if (await Can("Student"))
+                {
+                    <div class="list-group-item small fw-semibold text-muted">Buổi 12: Phân trang và tìm kiếm</div>
+                    @if (await Can("Student")) { <a class="list-group-item list-group-item-action ps-4" asp-area="" asp-controller="Student" asp-action="Index">Sinh viên</a> }
+                }
+                <div class="list-group-item small fw-semibold text-muted">Buổi 13: Xác thực người dùng (Identity)</div>
+                <a class="list-group-item list-group-item-action ps-4" asp-area="Identity" asp-page="/Account/Register">Đăng ký (gửi email xác thực)</a>
+                <a class="list-group-item list-group-item-action ps-4" asp-area="Identity" asp-page="/Account/Login">Đăng nhập</a>
+                <a class="list-group-item list-group-item-action ps-4" asp-area="Identity" asp-page="/Account/ForgotPassword">Quên mật khẩu</a>
+                <a class="list-group-item list-group-item-action ps-4" asp-area="Identity" asp-page="/Account/Manage/Index">Tài khoản của tôi</a>
+                @if (await Can("User") || await Can("Role"))
+                {
+                    <div class="list-group-item small fw-semibold text-muted">Buổi 14: Phân quyền người dùng</div>
+                    @if (await Can("User")) { <a class="list-group-item list-group-item-action ps-4 @Active("User")" asp-area="" asp-controller="User" asp-action="Index">Người dùng và gán role</a> }
+                    @if (await Can("Role")) { <a class="list-group-item list-group-item-action ps-4 @Active("Role")" asp-area="" asp-controller="Role" asp-action="Index">Role và phân quyền</a> }
+                }
+                @if (await Can("Import")) { <a class="list-group-item list-group-item-action @Active("Import")" asp-area="" asp-controller="Import" asp-action="Index">Buổi 15: Nhập dữ liệu từ Excel</a> }
+            </div>
+        </div>
+    </div>
 
     <div class="container">
         <main role="main" class="pb-3">
