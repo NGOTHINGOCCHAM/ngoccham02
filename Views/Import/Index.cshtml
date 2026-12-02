@@ -47,6 +47,11 @@
                         <button type="submit" class="btn btn-primary">Đọc file &amp; xem trước</button>
                         <a class="btn btn-outline-success" asp-action="Template" asp-route-table="@Model.Name">Tải file mẫu</a>
                     </form>
+                    @* Buổi 15: file Excel có sẵn dữ liệu (wwwroot/samples) để thử nhanh chức năng nhập *@
+                    <div class="alert alert-light border small mt-3 mb-0">
+                        Muốn thử ngay? Tải <a href="~/samples/@(Model.Name).xlsx" download class="fw-semibold">file có sẵn dữ liệu</a>
+                        rồi upload lại. File gồm vài dòng mới, 1 dòng trùng với dữ liệu đã có và 1 dòng sai để xem cách hệ thống báo lỗi.
+                    </div>
                 </div>
             </div>
         </div>
