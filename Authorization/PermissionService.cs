@@ -34,6 +34,9 @@ public class PermissionService
         ["NextCode"] = "Xem trước mã sinh viên",
         ["Permissions"] = "Xem quyền của role",
         ["SavePermissions"] = "Lưu phân quyền",
+        ["Template"] = "Tải file mẫu",
+        ["Upload"] = "Upload file và xem trước",
+        ["Confirm"] = "Xác nhận ghi dữ liệu",
     };
 
     private readonly ApplicationDbContext _db;

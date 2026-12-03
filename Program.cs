@@ -5,6 +5,7 @@ using DemoMVC.Authorization;
 using DemoMVC.Data;
 using DemoMVC.Models;
 using DemoMVC.Services;
+using DemoMVC.Services.Import;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -44,6 +45,14 @@ builder.Services.ConfigureApplicationCookie(options =>
 
 // Buổi 14: dịch vụ đọc quyền của role (bảng AspNetRoleClaims)
 builder.Services.AddScoped<PermissionService>();
+
+// Buổi 15: dịch vụ sinh mã sinh viên và các bảng được phép nhập dữ liệu từ Excel
+builder.Services.AddScoped<StudentCodeService>();
+builder.Services.AddScoped<ImportTable, ProductImport>();
+builder.Services.AddScoped<ImportTable, FacultyImport>();
+builder.Services.AddScoped<ImportTable, MajorImport>();
+builder.Services.AddScoped<ImportTable, TrainingSystemImport>();
+builder.Services.AddScoped<ImportTable, StudentImport>();
 
 // Buổi 13: gửi email (xác thực tài khoản, quên mật khẩu) qua SMTP cấu hình ở mục "EmailSettings"
 builder.Services.Configure<EmailSettings>(builder.Configuration.GetSection("EmailSettings"));

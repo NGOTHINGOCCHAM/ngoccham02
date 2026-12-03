@@ -131,6 +131,12 @@
                                 </ul>
                             </li>
                         }
+                        @if (await Can("Import"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link @Active("Import")" asp-area="" asp-controller="Import" asp-action="Index" title="Nhập dữ liệu từ file Excel">Buổi 15</a>
+                            </li>
+                        }
                     </ul>
                     <partial name="_LoginPartial" />
                 </div>

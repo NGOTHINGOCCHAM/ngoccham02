@@ -5,6 +5,7 @@ using Microsoft.EntityFrameworkCore;
 using DemoMVC.Data;
 using DemoMVC.Helpers;
 using DemoMVC.Models;
+using DemoMVC.Services;
 
 namespace DemoMVC.Controllers;
 
@@ -14,10 +15,12 @@ namespace DemoMVC.Controllers;
 public class StudentController : AjaxCrudController
 {
     private readonly ApplicationDbContext _context;
+    private readonly StudentCodeService _codes;
 
-    public StudentController(ApplicationDbContext context)
+    public StudentController(ApplicationDbContext context, StudentCodeService codes)
     {
         _context = context;
+        _codes = codes;
     }
 
     // GET: /Student (buổi 11: trang khung, bảng sinh viên nạp bằng Ajax)
@@ -203,29 +206,11 @@ public class StudentController : AjaxCrudController
         return Json(new { code = await GenerateStudentCodeAsync(enrollmentYear, trainingSystemCode, majorCode) });
     }
 
-    // 6 số đầu của mã sinh viên: 2 số cuối năm nhập học + mã hệ đào tạo + mã ngành, ví dụ 2028, 21, 05 -> "282105"
     private static string CodePrefix(int enrollmentYear, string trainingSystemCode, string majorCode)
-    {
-        return $"{enrollmentYear % 100:D2}{trainingSystemCode}{majorCode}";
-    }
+        => StudentCodeService.CodePrefix(enrollmentYear, trainingSystemCode, majorCode);
 
-    // Sinh mã sinh viên = 6 số đầu + số thứ tự 4 chữ số.
-    // Số thứ tự = số lớn nhất đang có trong cùng năm, hệ, ngành cộng thêm 1,
-    // ví dụ đã có 2821050199 thì mã tiếp theo là 2821050200. Trả về null nếu đã hết số (quá 9999).
-    private async Task<string?> GenerateStudentCodeAsync(int enrollmentYear, string trainingSystemCode, string majorCode)
-    {
-        var prefix = CodePrefix(enrollmentYear, trainingSystemCode, majorCode);
-
-        // Các mã cùng 6 số đầu đều dài 10 ký tự nên sắp xếp theo chuỗi cũng là sắp xếp theo số
-        var lastCode = await _context.Students
-            .Where(s => s.StudentCode.StartsWith(prefix))
-            .OrderByDescending(s => s.StudentCode)
-            .Select(s => s.StudentCode)
-            .FirstOrDefaultAsync();
-
-        var next = lastCode == null ? 1 : int.Parse(lastCode[prefix.Length..]) + 1;
-        return next > 9999 ? null : $"{prefix}{next:D4}";
-    }
+    private Task<string?> GenerateStudentCodeAsync(int enrollmentYear, string trainingSystemCode, string majorCode)
+        => _codes.GenerateAsync(enrollmentYear, trainingSystemCode, majorCode);
 
     // Kiểm tra mã ngành và mã hệ đào tạo gửi lên có trong CSDL, trả về ngành để lấy mã khoa
     private async Task<Major?> CheckForeignKeysAsync(Student student)

@@ -1,0 +1,70 @@
+@model DemoMVC.Services.Import.ImportTable?
+@{
+    ViewData["Title"] = "Nhập dữ liệu từ file Excel";
+}
+
+<h1 class="mb-3">@ViewData["Title"]</h1>
+<p class="text-muted">Chọn bảng, tải file mẫu, điền dữ liệu rồi upload. Hệ thống đọc file và cho xem trước,
+    sau đó bạn chọn <strong>Ghi bổ sung</strong> (chỉ thêm dòng mới) hoặc <strong>Ghi đè</strong> (cập nhật cả những dòng đã có).</p>
+
+@if (TempData["Message"] is string message)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @message
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Đóng"></button>
+    </div>
+}
+@if (TempData["Error"] is string error)
+{
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        @error
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Đóng"></button>
+    </div>
+}
+
+<form method="get" asp-action="Index" class="row g-2 align-items-end mb-4">
+    <div class="col-md-5">
+        <label class="form-label">Chọn bảng dữ liệu</label>
+        <select name="table" class="form-select" asp-items="ViewBag.Tables" onchange="this.form.submit()">
+            <option value="">-- Chọn bảng --</option>
+        </select>
+    </div>
+</form>
+
+@if (Model != null)
+{
+    <div class="row g-4">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Upload file Excel - @Model.DisplayName</h5>
+                    <form asp-action="Upload" method="post" enctype="multipart/form-data">
+                        <input type="hidden" name="table" value="@Model.Name" />
+                        <div class="mb-3">
+                            <input type="file" name="file" class="form-control" accept=".xlsx" required />
+                            <div class="form-text">Chỉ nhận file .xlsx, tối đa 5 MB. Dòng 1 là tiêu đề cột.</div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Đọc file &amp; xem trước</button>
+                        <a class="btn btn-outline-success" asp-action="Template" asp-route-table="@Model.Name">Tải file mẫu</a>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <h6>Các cột trong file</h6>
+            <table class="table table-sm table-bordered">
+                <thead class="table-light"><tr><th>Cột</th><th>Ý nghĩa</th></tr></thead>
+                <tbody>
+                @foreach (var c in Model.Columns)
+                {
+                    <tr>
+                        <td class="font-monospace">@c.Header @if (c.Required) { <span class="text-danger">*</span> }</td>
+                        <td>@c.Note</td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+            <p class="small text-muted mb-0">Khoá để nhận biết dòng đã có: <b>@Model.KeyDescription</b>.</p>
+        </div>
+    </div>
+}
